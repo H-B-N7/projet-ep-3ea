@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hosam Barhoumi — ePortfolio | ENSEEIHT 3EA (Power Systems &amp; Renewables)</title>
+  <meta name="description" content="Engineering ePortfolio of Hosam Barhoumi, 2nd-year 3EA student at ENSEEIHT (Toulouse INP), specializing in Electrical Energy, Future Electrical Systems (SEF), Power Grids and Renewable Energy." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --primary-soft: rgba(15, 76, 129, 0.08);
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --warn: #b45309;
+      --warn-soft: rgba(217, 119, 6, 0.1);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(15, 76, 129, 0.22);
+    }
+
+    .nav-btn.ppp-highlight {
+      border-color: rgba(5, 150, 105, 0.35);
+      color: var(--accent);
+    }
+    .nav-btn.ppp-highlight.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Layout */
+    .page-header {
+      margin-bottom: 24px;
+    }
+    .page-kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .page-lead {
+      margin: 10px 0 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Hero (Welcome) */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo {
+      width: 172px;
+      height: 172px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--surface-alt);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-role {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      margin: 6px 0 14px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .hero-bio {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover {
+      background: #047857;
+      border-color: #047857;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    /* Stat tiles */
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+    }
+    .stat-value {
+      margin-top: 4px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-sub {
+      margin-top: 2px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    /* Tags & Badges */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(5,150,105,0.25); }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(15,76,129,0.22); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(217,119,6,0.25); }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .timeline-date {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .timeline-org {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .timeline-desc {
+      margin: 8px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* ADEME Gallery */
+    .ademe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ademe-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .ademe-img-wrap {
+      background: #ffffff;
+      padding: 10px;
+      cursor: zoom-in;
+      height: 240px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .ademe-img-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease;
+    }
+    .ademe-img-wrap:hover img { transform: scale(1.02); }
+    .ademe-foot {
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* PPP Deliverable Cards */
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .doc-card h3 {
+      margin: 6px 0 6px;
+      font-size: 1rem;
+    }
+    .doc-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .plan-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .plan-box.plan-b { border-top-color: var(--accent); }
+    .plan-box.plan-c { border-top-color: #6366f1; }
+    .plan-box h3 { margin: 6px 0 6px; font-size: 0.98rem; }
+    .plan-box p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+
+    .callout {
+      background: var(--primary-soft);
+      border: 1px solid rgba(15, 76, 129, 0.22);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    ul.clean-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    ul.clean-list li { margin-bottom: 5px; }
+
+    /* Lightbox Modal for ADEME images */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 22px; }
+      .btn-row { justify-content: center; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .mobile-menu-btn { display: inline-flex; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        padding: 8px 0 12px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links.open { display: flex; }
+      .topbar-inner { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation Bar (6 Official ENSEEIHT Tabs) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" onclick="openTab('welcome'); return false;" href="#welcome">
+        <span class="brand-dot"></span>
+        <span>Hosam Barhoumi</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">Menu ▾</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Portfolio sections">
+        <button class="nav-btn active" data-tab="welcome" type="button">Welcome</button>
+        <button class="nav-btn" data-tab="engineering" type="button">Engineering Course</button>
+        <button class="nav-btn" data-tab="mobility" type="button">International Mobility</button>
+        <button class="nav-btn" data-tab="civic" type="button">Sustainability &amp; Civic</button>
+        <button class="nav-btn" data-tab="sport" type="button">Sport &amp; Activities</button>
+        <button class="nav-btn ppp-highlight" data-tab="ppp" type="button">Career Development / PPP</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- TAB 1: WELCOME                                            -->
+    <!-- ========================================================= -->
+    <section id="tab-welcome" class="tab-panel active">
+      <div class="hero">
+        <div class="hero-photo-wrap">
+          <img src="images/photo.jpg" alt="Hosam Barhoumi portrait" class="hero-photo" />
+        </div>
+        <div>
+          <span class="hero-role">Target Role · Power Systems &amp; Electrical Grid Studies Engineer (Renewables)</span>
+          <h1>Hosam Barhoumi</h1>
+          <div class="hero-sub">2nd-Year Engineering Student — ENSEEIHT (Toulouse INP) · 3EA Department (Energy Track)</div>
+          <p class="hero-bio">
+            Following a Technical Degree in Physical Measurements (DUT) and an ATS Preparatory Class, I am currently studying Electrical Energy at ENSEEIHT (Semester 8 option: <em>Future Electrical Systems</em>; 3rd-year target: <strong>CERE — Electrical Conversion &amp; Power Grids</strong>). My focus is bridging modeling and real-world hardware—from power converter simulation and FPGA control to laboratory testing and renewable energy grid integration.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-accent" type="button" onclick="openTab('ppp')">Open PPP Jury Hub →</button>
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/hosam-barhoumi/" target="_blank" rel="noopener">LinkedIn Profile</a>
+            <a class="btn" href="docs/CV_EN_Hosam_Barhoumi.pdf" target="_blank" rel="noopener">Resume (EN · PDF)</a>
+            <a class="btn" href="docs/CV_FR_Hosam_Barhoumi.pdf" target="_blank" rel="noopener">CV (FR · PDF)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top: 18px;">
+        <div class="stat-card">
+          <div class="stat-label">Academic Track</div>
+          <div class="stat-value">3EA · SEF → CERE</div>
+          <div class="stat-sub">Plan B: Eco-Energy (Renewables)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">2027 Summer Internship</div>
+          <div class="stat-value">3 Months (Jun–Aug 2027)</div>
+          <div class="stat-sub">Power Systems / Grids / Solar PV · Toulouse</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">S9 Exchange (Fall 2027)</div>
+          <div class="stat-value">22 Weeks · ≤ 3.69 t CO₂e</div>
+          <div class="stat-sub">HCMUT Vietnam / PoliTO / UPM Madrid</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Safety &amp; Languages</div>
+          <div class="stat-value">B1V · BE Essai · Mesurage</div>
+          <div class="stat-sub">EN (C1, TOEIC early 2027) · ES (B2)</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Quick Navigation</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-blue">Curriculum &amp; Labs</span>
+          <h3 style="margin: 8px 0 6px; font-size: 1rem;">Engineering Course</h3>
+          <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--text-muted);">Academic path (DUT → ATS → ENSEEIHT 3EA), hands-on projects (Power Converters, BE Robot, BE CULSEC), skills, and industrial experience.</p>
+          <button class="btn btn-sm" type="button" onclick="openTab('engineering')">Explore →</button>
+        </div>
+        <div class="card">
+          <span class="badge badge-ok">ADEME Verified ≤ 6 t</span>
+          <h3 style="margin: 8px 0 6px; font-size: 1rem;">International Mobility</h3>
+          <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--text-muted);">Official Semester 9 exchange roadmap (3 partner universities, mapped ECTS courses, funding, and ADEME carbon comparison).</p>
+          <button class="btn btn-sm" type="button" onclick="openTab('mobility')">Explore →</button>
+        </div>
+        <div class="card">
+          <span class="badge badge-ok">Jury Essentials</span>
+          <h3 style="margin: 8px 0 6px; font-size: 1rem;">Career Development / PPP</h3>
+          <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--text-muted);">Direct access to PPP slides, EnergieKontor application pack (CVs, AFNOR cover letter), 3 mentor interviews, and S6 report.</p>
+          <button class="btn btn-sm btn-accent" type="button" onclick="openTab('ppp')">Open PPP Tab →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: ENGINEERING COURSE                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-engineering" class="tab-panel">
+      <div class="page-header">
+        <div class="page-kicker">Academic Path &amp; Technical Foundation</div>
+        <h1>Engineering Course</h1>
+        <p class="page-lead">A hands-on engineering progression built from instrumentation and physical measurements up to electrical energy conversion, embedded control, and power grid systems.</p>
+      </div>
+
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-head">
+            <h3 class="timeline-title">M.Eng. in Electronics, Electrical Energy &amp; Automation (3EA)</h3>
+            <span class="timeline-date">2025 – 2028</span>
+          </div>
+          <div class="timeline-org">ENSEEIHT (Toulouse INP) · Toulouse, France</div>
+          <p class="timeline-desc">
+            <strong>Progression:</strong> S7 Energy Track → S8 <em>Future Electrical Systems (SEF)</em> → Targeted 3rd-year specialization: <strong>CERE</strong> (Electrical Conversion &amp; Power Grids: power electronics, electrical networks, control, system design &amp; optimization). Reserve track: <strong>Eco-Energy</strong> (renewables, storage, smart grids).
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-head">
+            <h3 class="timeline-title">ATS Preparatory Class (Adaptation Technicien Supérieur)</h3>
+            <span class="timeline-date">2024 – 2025</span>
+          </div>
+          <div class="timeline-org">Lycée Joseph Gallieni · Toulouse, France</div>
+          <p class="timeline-desc">Intensive one-year scientific program in mathematics, physics, electrical engineering, and mechanics preparing top technical graduates for French <em>Grandes Écoles</em>.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-head">
+            <h3 class="timeline-title">DUT in Physical Measurements (Associate Degree)</h3>
+            <span class="timeline-date">2022 – 2024</span>
+          </div>
+          <div class="timeline-org">IUT Paul Sabatier (University of Toulouse) · Instrumental Techniques</div>
+          <p class="timeline-desc">Strong experimental foundation in electronics, instrumentation, automation, signal acquisition, sensors, and metrology.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Selected Engineering Projects (ENSEEIHT 3EA)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-blue">Power Electronics</span>
+          <h3 style="margin: 10px 0 6px; font-size: 1rem;">Static Power Converters Modeling &amp; Lab Validation</h3>
+          <p style="margin: 0; font-size: 0.86rem; color: var(--text-muted);">
+            Modeling and simulation of Buck DC/DC choppers and PWM inverters (filter sizing, PI controller synthesis, switching losses, efficiency analysis). Study of polyphase rectifiers (P3/PD3) including power balance, FFT harmonic analysis, and experimental lab measurements.
+          </p>
+          <div class="tag-list">
+            <span class="tag">PLECS</span>
+            <span class="tag">MATLAB / Simulink</span>
+            <span class="tag">OrCAD PSpice</span>
+            <span class="tag">Lab Bench</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">Embedded Systems</span>
+          <h3 style="margin: 10px 0 6px; font-size: 1rem;">BE Robot (BoB) — Real-Time FPGA Control</h3>
+          <p style="margin: 0; font-size: 0.86rem; color: var(--text-muted);">
+            Embedded control of the BoB mobile robot using a Nios II softcore processor on an Intel DE1-SoC FPGA platform. Implemented polling loops, hardware timer interrupts, and event-driven interrupt routines in C.
+          </p>
+          <div class="tag-list">
+            <span class="tag">DE1-SoC FPGA</span>
+            <span class="tag">Nios II</span>
+            <span class="tag">Embedded C</span>
+            <span class="tag">Interrupts</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">Digital Hardware</span>
+          <h3 style="margin: 10px 0 6px; font-size: 1rem;">BE CULSEC — Automated Hardware System</h3>
+          <p style="margin: 0; font-size: 0.86rem; color: var(--text-muted);">
+            Hardware architecture and finite-state machine (FSM) design for an electronic lock controller. Synthesized, simulated, and verified directly on physical FPGA hardware under Quartus.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Quartus</span>
+            <span class="tag">VHDL</span>
+            <span class="tag">FSM Design</span>
+            <span class="tag">FPGA</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Professional &amp; Industrial Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-head">
+            <h3 class="timeline-title">Student Library Assistant (1st-Year Internship Equivalence)</h3>
+            <span class="timeline-date">Since Oct. 2025</span>
+          </div>
+          <div class="timeline-org">ENSEEIHT Library · Toulouse, France</div>
+          <ul class="clean-list">
+            <li>Documentary collection management: sorting, indexing, archiving, and strict reference tracking.</li>
+            <li>Welcoming, guiding, and supporting engineering students and researchers in their inquiries.</li>
+            <li>Validated mandatory 1st-year engineering internship equivalence while financing studies.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-head">
+            <h3 class="timeline-title">HSE Intern (3 Months)</h3>
+            <span class="timeline-date">Apr. 2024 – Jun. 2024</span>
+          </div>
+          <div class="timeline-org">Gaches Chimie · Escalquens, France</div>
+          <ul class="clean-list">
+            <li>Regulatory compliance tracking and enforcement of strict Health, Safety &amp; Environment protocols in an industrial chemical environment.</li>
+            <li>Drafting official technical compliance reports and coordinating cross-department safety actions.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-head">
+            <h3 class="timeline-title">Industrial, Logistics &amp; Customer Operations (7 Months Cumulative)</h3>
+            <span class="timeline-date">2024 – 2026</span>
+          </div>
+          <div class="timeline-org">SAMSIC Intérim — Viaposte, ANL &amp; Brico Dépôt · Toulouse &amp; Cahors</div>
+          <ul class="clean-list">
+            <li><strong>Parcel Handler (Viaposte, Summer 2026):</strong> automated and manual parcel sorting under tight operational schedules and safety rules.</li>
+            <li><strong>Production Operator (ANL):</strong> manufacturing line operation and strict industrial quality/safety compliance.</li>
+            <li><strong>Reception Host (Brico Dépôt):</strong> customer guidance, flow management, and responsiveness.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">Technical Toolkit &amp; Certifications</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin: 0 0 8px; font-size: 0.95rem;">Electrical Engineering</h3>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Static power converters, electrical machines, automatic control, PI regulation, harmonic analysis (FFT), laboratory instrumentation &amp; testing.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin: 0 0 8px; font-size: 0.95rem;">Simulation &amp; Software</h3>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">PLECS, MATLAB / Simulink, OrCAD PSpice, Intel Quartus (VHDL), C / C++, Python, LaTeX, Microsoft Office.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin: 0 0 8px; font-size: 0.95rem;">Certifications &amp; Languages</h3>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);"><strong>Electrical Safety:</strong> B1V, BE Essai, BE Mesurage (ENSEEIHT, valid until 2028).<br /><strong>Languages:</strong> French (Native), English (C1), Spanish (B2), Italian (B1).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: INTERNATIONAL MOBILITY                             -->
+    <!-- ========================================================= -->
+    <section id="tab-mobility" class="tab-panel">
+      <div class="page-header">
+        <div class="page-kicker">Semester 9 Exchange · Fall 2027/2028</div>
+        <h1>International Mobility &amp; Carbon Footprint</h1>
+        <p class="page-lead">Official exchange application submitted for a full 22–23 week Master-level semester abroad (August 25, 2027 – January/February 2028), focused on power grids, conversion, and renewable energy integration.</p>
+      </div>
+
+      <div class="callout" style="margin-bottom: 18px;">
+        <strong>Validation Summary:</strong> Duration = <strong>22–23 weeks</strong> (requirement: ≥ 17 weeks) · Language test = <strong>TOEIC scheduled Jan–Feb 2027</strong> (supported by ENSEEIHT Linguaskill preparation) · Funding planned via CROUS scholarship (echelon 5), dedicated personal savings (Library &amp; summer work), Mouv'Occitanie, INP &amp; Erasmus+ grants.
+      </div>
+
+      <h2 class="section-title">3 Official Partner University Choices (30 ECTS Mapped)</h2>
+      <div class="grid-3">
+        <div class="card" style="border-top: 4px solid var(--accent);">
+          <span class="badge badge-ok">Choice #1 · Priority</span>
+          <h3 style="margin: 10px 0 4px; font-size: 1rem;">HCMUT — Ho Chi Minh City</h3>
+          <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600; margin-bottom: 8px;">Vietnam · Bilateral Exchange (PFIEV / FEEE) · English</div>
+          <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--text-muted);">
+            Program co-sponsored by Toulouse INP (CTI &amp; EUR-ACE accredited). Strong lab orientation in power electronics and grids within a fast-growing solar/wind market facing real grid-stability challenges.
+          </p>
+          <ul class="clean-list" style="font-size: 0.8rem;">
+            <li>EE5031 — Control &amp; Applications of Power Converters</li>
+            <li>EE5011 — Green Power &amp; Energy Systems</li>
+            <li>EE3093 — Power System Operation &amp; Control</li>
+            <li>EE3087 — Power System Protection</li>
+            <li>EE5007 — High Voltage Engineering</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--primary);">
+          <span class="badge badge-blue">Choice #2 · Europe (EN)</span>
+          <h3 style="margin: 10px 0 4px; font-size: 1rem;">Politecnico di Torino (PoliTO)</h3>
+          <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600; margin-bottom: 8px;">Italy · Erasmus+ (Energy &amp; Nuclear Eng.) · English</div>
+          <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--text-muted);">
+            Leading European technical university offering the <em>Renewable Energy Systems</em> Master track in English (32 ECTS mapped), accessible via low-carbon TGV from Toulouse.
+          </p>
+          <ul class="clean-list" style="font-size: 0.8rem;">
+            <li>01TVJXY — Energy Networks (8 ECTS)</li>
+            <li>01TVAXY — Solar Photovoltaic Systems (6 ECTS)</li>
+            <li>01TVKXY — Wind &amp; Ocean Energy Plants (6 ECTS)</li>
+            <li>Smart Electricity Systems (6 ECTS)</li>
+            <li>Energy Economics (6 ECTS)</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--primary);">
+          <span class="badge badge-blue">Choice #3 · Europe (ES/EN)</span>
+          <h3 style="margin: 10px 0 4px; font-size: 1rem;">UPM — ETSII Industriales</h3>
+          <div style="font-size: 0.82rem; color: var(--primary); font-weight: 600; margin-bottom: 8px;">Madrid, Spain · Erasmus+ · Bilingual ES / EN</div>
+          <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--text-muted);">
+            Spain's benchmark industrial engineering school, combining electrical grid analysis in Spanish (B2 level) with energy storage, power management, and electricity markets in English (30 ECTS).
+          </p>
+          <ul class="clean-list" style="font-size: 0.8rem;">
+            <li>Power Systems Analysis &amp; Grid Disturbances (12 ECTS)</li>
+            <li>Electrical Machines Design (3 ECTS)</li>
+            <li>Energy Management &amp; Energy Storage (6 ECTS)</li>
+            <li>Energy Resources &amp; Energy Markets (6 ECTS)</li>
+            <li>Electromagnetic Compatibility (3 ECTS)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">ADEME Carbon Footprint Assessment (School Cap: ≤ 6.0 t CO₂e)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Destination (Round-Trip from Toulouse)</th>
+              <th>Selected Mode</th>
+              <th>ADEME Footprint</th>
+              <th>Alternative Mode</th>
+              <th>Cap Compliance (≤ 6 t)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Ho Chi Minh City (Vietnam)</strong></td>
+              <td>Long-haul flight (20,760 km)</td>
+              <td><strong>3.69 t CO₂e</strong> (3,693 kg)</td>
+              <td>Single round-trip for 22 weeks</td>
+              <td><span class="badge badge-ok">Compliant (2.31 t margin)</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Turin (Italy)</strong></td>
+              <td>TGV Train (1,741 km)</td>
+              <td><strong>0.005 t CO₂e</strong> (5.1 kg)</td>
+              <td>Short-haul flight: 234 kg (46× higher)</td>
+              <td><span class="badge badge-ok">Low-Carbon Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Madrid (Spain)</strong></td>
+              <td>TGV Train (2,025 km)</td>
+              <td><strong>0.006 t CO₂e</strong> (5.93 kg)</td>
+              <td>Short-haul flight: 249 kg (42× higher)</td>
+              <td><span class="badge badge-ok">Low-Carbon Verified</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">Official ADEME Impact CO₂ Proofs (Click to Enlarge)</h2>
+      <div class="grid-3">
+        <div class="ademe-card">
+          <div class="ademe-head">
+            <span>Toulouse ↔ Ho Chi Minh City</span>
+            <span class="badge badge-ok">3,693 kg</span>
+          </div>
+          <div class="ademe-img-wrap" onclick="openLightbox('images/ademe_vietnam.png')">
+            <img src="images/ademe_vietnam.png" alt="ADEME CO2 calculation Toulouse to Ho Chi Minh City" />
+          </div>
+          <div class="ademe-foot">Round-trip long-haul flight (20,760 km) — well below the 6 t cap.</div>
+        </div>
+
+        <div class="ademe-card">
+          <div class="ademe-head">
+            <span>Toulouse ↔ Turin (TGV)</span>
+            <span class="badge badge-ok">5.1 kg</span>
+          </div>
+          <div class="ademe-img-wrap" onclick="openLightbox('images/ademe_turin.png')">
+            <img src="images/ademe_turin.png" alt="ADEME CO2 calculation Toulouse to Turin" />
+          </div>
+          <div class="ademe-foot">Low-carbon rail option: 5.1 kg CO₂e vs 234 kg by short-haul flight.</div>
+        </div>
+
+        <div class="ademe-card">
+          <div class="ademe-head">
+            <span>Toulouse ↔ Madrid (TGV)</span>
+            <span class="badge badge-ok">5.93 kg</span>
+          </div>
+          <div class="ademe-img-wrap" onclick="openLightbox('images/ademe_madrid.png')">
+            <img src="images/ademe_madrid.png" alt="ADEME CO2 calculation Toulouse to Madrid" />
+          </div>
+          <div class="ademe-foot">Low-carbon rail option: 5.93 kg CO₂e vs 249 kg by short-haul flight.</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a class="btn btn-primary" href="docs/Projet_Mobilite_S9_Hosam_Barhoumi.pdf" target="_blank" rel="noopener">Open Full Mobility Project Roadmap (PDF)</a>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: SUSTAINABILITY & CIVIC ENGAGEMENT                  -->
+    <!-- ========================================================= -->
+    <section id="tab-civic" class="tab-panel">
+      <div class="page-header">
+        <div class="page-kicker">Environmental Responsibility &amp; Community Impact</div>
+        <h1>Sustainability &amp; Civic Engagement</h1>
+        <p class="page-lead">Combining climate awareness with concrete grassroots volunteering—and translating those commitments into engineering habits.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-ok">Climate &amp; Energy Transition</span>
+          <h3 style="margin: 10px 0 8px; font-size: 1.05rem;">Climate Fresk Workshop (La Fresque du Climat)</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Completed the IPCC-based Climate Fresk workshop upon entering ENSEEIHT. Mapping the systemic cause-and-effect chains of greenhouse gas emissions directly reinforced my career choice: working on electrical grids, energy conversion efficiency, and renewable energy deployment rather than purely theoretical systems.
+          </p>
+          <p style="margin: 10px 0 0; font-size: 0.86rem; color: var(--text-muted);">
+            This awareness also shapes my mobility choices—evaluating ADEME transport footprints and prioritizing rail whenever travelling within Europe (Turin and Madrid backups under 6 kg CO₂e round-trip).
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">Grassroots Volunteering</span>
+          <h3 style="margin: 10px 0 8px; font-size: 1.05rem;">Club Volunteer — FCLF de Lalbenque (Lot, 46)</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Long-term volunteer supporting my local football club across match days and seasonal events:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Event &amp; Tournament Logistics:</strong> setting up pitches, managing schedules, and running the club refreshment stand.</li>
+            <li><strong>Youth Coaching Support:</strong> stepping in as substitute coach to guide youth teams during training and matches.</li>
+            <li><strong>Tournament Refereeing:</strong> officiating full tournament days with fairness and composure.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">Transferable Engineering Skills</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin: 0 0 6px; font-size: 0.96rem;">Operational Logistics</h3>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Coordinating club events and match-day operations built reliable habits for organizing multi-stakeholder engineering deliverables on strict deadlines.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin: 0 0 6px; font-size: 0.96rem;">Decision-Making Under Pressure</h3>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Refereeing tournaments requires fast, objective decisions and calm conflict management—directly applicable to industrial fieldwork and team projects.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin: 0 0 6px; font-size: 0.96rem;">Pedagogy &amp; Team Leadership</h3>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Supervising youth players and assisting students at the ENSEEIHT Library honed clear communication and mentoring skills (also supporting my Plan C in technical teaching).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: SPORT & OTHER ACTIVITIES                           -->
+    <!-- ========================================================= -->
+    <section id="tab-sport" class="tab-panel">
+      <div class="page-header">
+        <div class="page-kicker">Balance, Discipline &amp; Curiosity</div>
+        <h1>Sport &amp; Other Activities</h1>
+        <p class="page-lead">Competitive team sports, endurance training, and hands-on technical hobbies that keep me grounded outside engineering coursework.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-ok">Competitive Sport</span>
+          <h3 style="margin: 10px 0 8px; font-size: 1.05rem;">University Football — AS Toulouse INP</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Competing since September 2025 with the <strong>Association Sportive Toulouse INP</strong> (teams 1 &amp; 2) in the French University Championship (FFSU). Regular training and competitive matches reinforce collective accountability, communication on the pitch, and steady energy management during intense academic semesters.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">Physical Conditioning</span>
+          <h3 style="margin: 10px 0 8px; font-size: 1.05rem;">Running, Swimming &amp; Racket Sports</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Outside football, I maintain regular conditioning through outdoor 6 km runs, lap swimming in Toulouse, strength training, and recreational tennis / table tennis.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">Hands-On Mindset</span>
+          <h3 style="margin: 10px 0 8px; font-size: 1.05rem;">Hardware Repair &amp; Practical DIY</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+            I enjoy diagnosing and fixing things myself—from laptop hardware maintenance (display replacement, thermal cleaning) and automotive upkeep to home DIY projects. That same root-cause mindset carries over directly to laboratory debugging.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">Languages &amp; Culture</span>
+          <h3 style="margin: 10px 0 8px; font-size: 1.05rem;">Independent Language Learning</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Alongside English (C1) and Spanish (B2), I independently study Moroccan Arabic (Darija) and basic Italian (B1) to strengthen cross-cultural communication ahead of my international mobility semester.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: CAREER DEVELOPMENT / PPP (JURY HUB)                -->
+    <!-- ========================================================= -->
+    <section id="tab-ppp" class="tab-panel">
+      <div class="page-header">
+        <div class="page-kicker">Jury Assessment Hub · M1 CAM / PPP (Jan. 6, 2027)</div>
+        <h1>Career Development / PPP</h1>
+        <p class="page-lead">Structured with the Stanford Design Thinking framework (<em>Empathize, Define, Ideate, Prototype, Test</em>) and a High-Agency approach: 3 Odyssey Plans, real internship applications, mentor interviews, and international mobility roadmap.</p>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 8px;">3 Odyssey Plans (5–10 Year Trajectory)</h2>
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="plan-box">
+          <span class="badge badge-blue">Plan A · Primary (CERE)</span>
+          <h3>Power Systems &amp; Electrical Grid Studies Engineer (Renewables)</h3>
+          <p>Modeling, grid-connection studies, stability analysis, and conversion systems for solar/wind &amp; storage integration (RTE, Enedis, EDF Renouvelables, engineering consultancies).</p>
+        </div>
+        <div class="plan-box plan-b">
+          <span class="badge badge-ok">Plan B · Reserve (Eco-Energy)</span>
+          <h3>Renewable Energy Project Development Engineer (Solar PV)</h3>
+          <p>Field-oriented project development combining technical sizing, grid connection, regulatory permitting, and multidisciplinary coordination (e.g., EnergieKontor France).</p>
+        </div>
+        <div class="plan-box plan-c">
+          <span class="badge badge-warn">Plan C · Odyssey Plan</span>
+          <h3>Technical Engineering Educator (CAPES / Agrégation SII)</h3>
+          <p>Teaching Electrical Engineering in French technical high schools / preparatory classes, building on my mentoring experience (ENSEEIHT Library &amp; youth coaching).</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Official PPP Deliverables</h2>
+      <div class="grid-2">
+        <!-- 1. Presentation PDF -->
+        <div class="doc-card">
+          <div>
+            <span class="badge badge-ok">Deliverable 1 · Oral Support</span>
+            <h3>PPP Oral Presentation (6–7 Slides · PDF)</h3>
+            <p>Full visual presentation (100% French for the January 6 oral defense): profile diagram, sector analysis, 3 mentor interviews synthesis, S9 mobility &amp; ADEME footprint, 3 Odyssey Plans, and IEEE bibliography.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="docs/Presentation_PPP_Slides.pdf" target="_blank" rel="noopener">Open Slides (PDF)</a>
+          </div>
+        </div>
+
+        <!-- 2. Application Pack -->
+        <div class="doc-card">
+          <div>
+            <span class="badge badge-ok">Deliverable 2 · Real Application Pack</span>
+            <h3>Targeted Internship Pack — EnergieKontor France (Solar PV · Toulouse)</h3>
+            <p>Complete application submitted for a 3-month summer 2027 internship: real job description PDF, updated FR &amp; EN resumes (STAR achievements, institutional email), and 1-page AFNOR cover letter.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="docs/Offre_Stage_EnergieKontor.pdf" target="_blank" rel="noopener">Job Offer (PDF)</a>
+            <a class="btn btn-sm" href="docs/CV_EN_Hosam_Barhoumi.pdf" target="_blank" rel="noopener">Resume EN (PDF)</a>
+            <a class="btn btn-sm" href="docs/CV_FR_Hosam_Barhoumi.pdf" target="_blank" rel="noopener">CV FR (PDF)</a>
+            <a class="btn btn-sm" href="docs/Lettre_Motivation_EnergieKontor.pdf" target="_blank" rel="noopener">AFNOR Letter (PDF)</a>
+          </div>
+        </div>
+
+        <!-- 3. Mentor Interviews -->
+        <div class="doc-card">
+          <div>
+            <span class="badge badge-blue">Deliverable 3 · Empathize &amp; Field Research</span>
+            <h3>3 Mentor Interviews Reports (PDF)</h3>
+            <p>Structured summaries of 3 informational interviews conducted with ENSEEIHT alumni and practicing engineers in electrical grids, power systems, and renewable energy project development.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="docs/Entretiens_Mentors.pdf" target="_blank" rel="noopener">Read 3 Mentor Reports (PDF)</a>
+          </div>
+        </div>
+
+        <!-- 4. S6 Report -->
+        <div class="doc-card">
+          <div>
+            <span class="badge badge-blue">Deliverable 4 · S6 Experience</span>
+            <h3>1st-Year Internship Equivalence Report (ENSEEIHT Library)</h3>
+            <p>1-page activity and skills report covering my part-time position as Student Library Assistant at ENSEEIHT (since October 2025), validating my 1st-year engineering internship equivalence.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="docs/Bilan_Stage_S6_BU_ENSEEIHT.pdf" target="_blank" rel="noopener">Open S6 Report (PDF)</a>
+          </div>
+        </div>
+
+        <!-- 5. Mobility & Carbon -->
+        <div class="doc-card">
+          <div>
+            <span class="badge badge-ok">Deliverable 5 · International &amp; CO₂</span>
+            <h3>S9 Mobility Roadmap &amp; ADEME Carbon Assessment</h3>
+            <p>Full 22-week Semester 9 exchange plan (HCMUT Vietnam / PoliTO / UPM Madrid) with mapped ECTS courses and verified ADEME carbon footprint (≤ 3.69 t CO₂e, below the 6 t school cap).</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="docs/Projet_Mobilite_S9_Hosam_Barhoumi.pdf" target="_blank" rel="noopener">Mobility Roadmap (PDF)</a>
+            <button class="btn btn-sm" type="button" onclick="openTab('mobility')">View ADEME Proofs →</button>
+          </div>
+        </div>
+
+        <!-- 6. LinkedIn -->
+        <div class="doc-card">
+          <div>
+            <span class="badge badge-blue">Deliverable 6 · Professional Network</span>
+            <h3>Aligned LinkedIn Profile</h3>
+            <p>Public LinkedIn profile synchronized with my FR/EN resumes (matching dates, October 2025 ENSEEIHT Library role, Gaches Chimie HSE internship, electrical safety certifications, and technical skills).</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/hosam-barhoumi/" target="_blank" rel="noopener">Open LinkedIn Profile ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 22px; background: var(--surface-alt); border-color: var(--border);">
+        <strong>AI Transparency Statement:</strong> Generative AI tools were used as an assistant for HTML/CSS layout coding, English phrasing refinement, and proofreading. All personal background details, academic choices, internship applications, mentor interviews, and ADEME carbon calculations are genuine and verified by the author.
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Enlarged ADEME image">
+    <img id="lightboxImg" src="" alt="Enlarged view" />
+  </div>
+
+  <footer>
+    Hosam Barhoumi · ENSEEIHT (Toulouse INP) — 3EA Department ·
+    <a href="mailto:hosam.barhoumi@etu.toulouse-inp.fr">hosam.barhoumi@etu.toulouse-inp.fr</a> ·
+    <a href="https://www.linkedin.com/in/hosam-barhoumi/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+  <script>
+    const validTabs = ["welcome", "engineering", "mobility", "civic", "sport", "ppp"];
+
+    function openTab(tabName, updateHash = true) {
+      if (!validTabs.includes(tabName)) tabName = "welcome";
+
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === "tab-" + tabName);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      document.getElementById("navLinks").classList.remove("open");
+
+      if (updateHash) {
+        history.replaceState(null, "", "#" + tabName);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Open tab from URL hash if present (e.g. #ppp)
+    window.addEventListener("load", () => {
+      const hash = window.location.hash.replace("#", "").toLowerCase();
+      if (validTabs.includes(hash)) openTab(hash, false);
+    });
+  </script>
+</body>
+</html>
