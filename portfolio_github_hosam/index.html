@@ -325,6 +325,14 @@
       color: #ffffff;
     }
 
+    .btn-pending {
+      background: var(--warn-soft);
+      border-color: rgba(217, 119, 6, 0.3);
+      color: var(--warn);
+      cursor: default;
+      pointer-events: none;
+    }
+
     .btn-sm {
       padding: 6px 11px;
       font-size: 0.8rem;
@@ -476,7 +484,7 @@
       background: #ffffff;
       padding: 10px;
       cursor: zoom-in;
-      height: 240px;
+      height: 260px;
       overflow: hidden;
       display: flex;
       align-items: flex-start;
@@ -955,7 +963,7 @@
           <div class="ademe-img-wrap" onclick="openLightbox('images/ademe_vietnam.png')">
             <img src="images/ademe_vietnam.png" alt="ADEME CO2 calculation Toulouse to Ho Chi Minh City" />
           </div>
-          <div class="ademe-foot">Round-trip long-haul flight (20,760 km) — well below the 6 t cap.</div>
+          <div class="ademe-foot">Round-trip long-haul flight (20,760 km) — below 6 t cap (click to enlarge).</div>
         </div>
 
         <div class="ademe-card">
@@ -966,7 +974,7 @@
           <div class="ademe-img-wrap" onclick="openLightbox('images/ademe_turin.png')">
             <img src="images/ademe_turin.png" alt="ADEME CO2 calculation Toulouse to Turin" />
           </div>
-          <div class="ademe-foot">Low-carbon rail option: 5.1 kg CO₂e vs 234 kg by short-haul flight.</div>
+          <div class="ademe-foot">Low-carbon rail: 5.1 kg CO₂e vs 234 kg flight (click to enlarge).</div>
         </div>
 
         <div class="ademe-card">
@@ -977,7 +985,7 @@
           <div class="ademe-img-wrap" onclick="openLightbox('images/ademe_madrid.png')">
             <img src="images/ademe_madrid.png" alt="ADEME CO2 calculation Toulouse to Madrid" />
           </div>
-          <div class="ademe-foot">Low-carbon rail option: 5.93 kg CO₂e vs 249 kg by short-haul flight.</div>
+          <div class="ademe-foot">Low-carbon rail: 5.93 kg CO₂e vs 249 kg flight (click to enlarge).</div>
         </div>
       </div>
 
@@ -1118,12 +1126,15 @@
         <!-- 1. Presentation PDF -->
         <div class="doc-card">
           <div>
-            <span class="badge badge-ok">Deliverable 1 · Oral Support</span>
+            <span class="badge badge-warn">Deliverable 1 · Oral Support (Finalizing)</span>
             <h3>PPP Oral Presentation (6–7 Slides · PDF)</h3>
             <p>Full visual presentation (100% French for the January 6 oral defense): profile diagram, sector analysis, 3 mentor interviews synthesis, S9 mobility &amp; ADEME footprint, 3 Odyssey Plans, and IEEE bibliography.</p>
           </div>
           <div class="btn-row">
+            <!-- Reactivate once docs/Presentation_PPP_Slides.pdf is uploaded:
             <a class="btn btn-primary btn-sm" href="docs/Presentation_PPP_Slides.pdf" target="_blank" rel="noopener">Open Slides (PDF)</a>
+            -->
+            <span class="btn btn-pending btn-sm">Finalizing — online by Jan. 5, 2027</span>
           </div>
         </div>
 
@@ -1145,12 +1156,15 @@
         <!-- 3. Mentor Interviews -->
         <div class="doc-card">
           <div>
-            <span class="badge badge-blue">Deliverable 3 · Empathize &amp; Field Research</span>
+            <span class="badge badge-warn">Deliverable 3 · Empathize &amp; Field Research (In Progress)</span>
             <h3>3 Mentor Interviews Reports (PDF)</h3>
-            <p>Structured summaries of 3 informational interviews conducted with ENSEEIHT alumni and practicing engineers in electrical grids, power systems, and renewable energy project development.</p>
+            <p>Structured summaries of 3 informational interviews currently being compiled with ENSEEIHT alumni and practicing engineers in electrical grids, power systems, and renewable energy project development.</p>
           </div>
           <div class="btn-row">
+            <!-- Reactivate once docs/Entretiens_Mentors.pdf is uploaded:
             <a class="btn btn-primary btn-sm" href="docs/Entretiens_Mentors.pdf" target="_blank" rel="noopener">Read 3 Mentor Reports (PDF)</a>
+            -->
+            <span class="btn btn-pending btn-sm">Interviews in progress — online by Jan. 5, 2027</span>
           </div>
         </div>
 
